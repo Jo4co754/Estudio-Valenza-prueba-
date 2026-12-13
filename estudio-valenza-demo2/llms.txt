@@ -1,0 +1,17 @@
+# Estudio Valenza
+
+> Estudio de arquitectura de Punta Ágata, Uruguay (ficticio, sitio de demostración). Proyecta casas, pabellones y salas de exposición, y diseña publicaciones y señalética. Fundado en 2014.
+
+Datos de contacto, horarios y dirección son inventados para esta demo.
+
+## Servicios
+- Proyecto de arquitectura: casas, pabellones y reformas, de 3 a 6 meses de proyecto.
+- Espacios de exposición: salas y recorridos para museos y fundaciones.
+- Identidad y señalética: sistemas de orientación grabados en piedra, metal o madera.
+- Publicaciones: monografías y catálogos de obra.
+
+## Páginas
+- [Inicio](https://estudio-valenza-demo.pages.dev/): obras, servicios, proceso, preguntas frecuentes y contacto
+- [Privacidad](https://estudio-valenza-demo.pages.dev/privacidad.html)
+- [Términos](https://estudio-valenza-demo.pages.dev/terminos.html)
+- [Cookies](https://estudio-valenza-demo.pages.dev/cookies.html)

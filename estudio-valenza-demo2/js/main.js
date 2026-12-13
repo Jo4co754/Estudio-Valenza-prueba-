@@ -1,0 +1,202 @@
+/* Estudio Valenza (demo). JavaScript sin librerías.
+   Todo es una mejora progresiva: sin JS la web se lee completa y el formulario se puede enviar. */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* ---------- Menú en celular ---------- */
+  var menuBtn = $("[data-menu-btn]"), menu = $("[data-menu]");
+  if (menuBtn && menu) {
+    menuBtn.addEventListener("click", function () {
+      var open = menu.classList.toggle("is-open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    $$("a", menu).forEach(function (a) {
+      a.addEventListener("click", function () {
+        menu.classList.remove("is-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("is-open")) {
+        menu.classList.remove("is-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.focus();
+      }
+    });
+  }
+
+  /* ---------- Aparición suave de cada sección ---------- */
+  var reveals = $$("[data-reveal]");
+  if (root.classList.contains("motion") && "IntersectionObserver" in window) {
+    reveals.forEach(function (el) {
+      var d = el.getAttribute("data-delay");
+      if (d) el.style.setProperty("--d", d + "ms");
+    });
+    root.classList.add("reveal-ready");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- Portada con scroll (solo escritorio y con movimiento permitido) ---------- */
+  var hero = $("[data-hero]");
+  if (hero) {
+    var big = window.matchMedia("(min-width: 900px)");
+    var ticking = false, bound = false;
+    var update = function () {
+      var total = hero.offsetHeight - window.innerHeight;
+      var p = total > 0 ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / total)) : 0;
+      hero.style.setProperty("--p", p.toFixed(3));
+      ticking = false;
+    };
+    var onScroll = function () { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } };
+    var applyHero = function () {
+      var on = big.matches && !reduce.matches;
+      hero.classList.toggle("is-scrub", on);
+      if (on && !bound) {
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        bound = true;
+      } else if (!on && bound) {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+        hero.style.removeProperty("--p");
+        bound = false;
+      }
+      if (on) update();
+    };
+    applyHero();
+    [big, reduce].forEach(function (m) {
+      if (m.addEventListener) m.addEventListener("change", applyHero);
+    });
+  }
+
+  /* ---------- Loops horizontales (fotos y reseñas) ---------- */
+  function initLoop(el) {
+    var view = $(".loop__view", el), track = $(".loop__track", el), btn = $("[data-loop-btn]", el);
+    if (!view || !track) return;
+    var originals = $$(":scope > li", track);
+    if (!originals.length) return;
+    var speed = el.classList.contains("loop--reviews") ? 38 : 48; /* px por segundo */
+    var clones = [];
+
+    var build = function () {
+      clones.forEach(function (c) { c.remove(); });
+      clones = [];
+      el.classList.remove("is-looping");
+      if (reduce.matches) { if (btn) btn.hidden = true; return; }
+      var first = originals[0], last = originals[originals.length - 1];
+      var mr = parseFloat(getComputedStyle(last).marginRight) || 0;
+      var setW = last.offsetLeft + last.offsetWidth + mr - first.offsetLeft;
+      if (!setW) return;
+      var sets = Math.ceil(view.clientWidth / setW) + 1;
+      for (var s = 1; s < sets; s++) {
+        originals.forEach(function (li) {
+          var c = li.cloneNode(true);
+          c.setAttribute("aria-hidden", "true");
+          c.setAttribute("inert", "");
+          $$("img", c).forEach(function (im) { im.setAttribute("alt", ""); });
+          track.appendChild(c);
+          clones.push(c);
+        });
+      }
+      el.style.setProperty("--shift", setW + "px");
+      el.style.setProperty("--dur", (setW / speed).toFixed(1) + "s");
+      el.classList.add("is-looping");
+      if (btn) btn.hidden = false;
+    };
+
+    if (btn) {
+      btn.addEventListener("click", function () {
+        var paused = el.classList.toggle("is-paused");
+        btn.setAttribute("aria-pressed", String(paused));
+        btn.textContent = paused ? "Reanudar movimiento" : "Pausar movimiento";
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        el.classList.toggle("is-offscreen", !es[0].isIntersecting);
+      }).observe(el);
+    }
+    build();
+    var rt;
+    var lastW = view.clientWidth;
+    window.addEventListener("resize", function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        if (view.clientWidth !== lastW) { lastW = view.clientWidth; build(); }
+      }, 200);
+    });
+    if (reduce.addEventListener) reduce.addEventListener("change", build);
+  }
+  $$("[data-loop]").forEach(initLoop);
+
+  /* ---------- Formulario ---------- */
+  var form = $("[data-form]");
+  if (form) {
+    var status = $("[data-status]", form);
+    var fields = [
+      { el: form.elements.nombre, err: "e-nombre", test: function (v) { return v.trim().length >= 2; }, msg: "Escribí tu nombre." },
+      { el: form.elements.email, err: "e-email", test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }, msg: "Escribí un correo válido, por ejemplo nombre@correo.com." },
+      { el: form.elements.mensaje, err: "e-msg", test: function (v) { return v.trim().length >= 10; }, msg: "Contanos un poco más: el mensaje tiene que tener al menos 10 caracteres." },
+      { el: form.elements.acepta_terminos, err: "e-terminos", test: function (_, c) { return c; }, msg: "Para enviar tenés que aceptar los términos y condiciones.", box: true },
+      { el: form.elements.acepta_privacidad, err: "e-privacidad", test: function (_, c) { return c; }, msg: "Para enviar tenés que autorizar el uso de tus datos para responder la consulta.", box: true }
+    ];
+    var show = function (f, bad) {
+      var e = document.getElementById(f.err);
+      if (!e || !f.el) return;
+      e.textContent = bad ? f.msg : "";
+      e.hidden = !bad;
+      if (bad) { f.el.setAttribute("aria-invalid", "true"); f.el.setAttribute("aria-describedby", f.err); }
+      else { f.el.removeAttribute("aria-invalid"); f.el.removeAttribute("aria-describedby"); }
+    };
+    fields.forEach(function (f) {
+      if (!f.el) return;
+      f.el.addEventListener(f.box ? "change" : "input", function () {
+        if (f.el.getAttribute("aria-invalid")) show(f, !f.test(f.el.value, f.el.checked));
+      });
+    });
+    var say = function (text, kind) {
+      status.textContent = text;
+      status.className = "status" + (kind ? " is-" + kind : "");
+    };
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      say("");
+      var firstBad = null;
+      fields.forEach(function (f) {
+        if (!f.el) return;
+        var bad = !f.test(f.el.value, f.el.checked);
+        show(f, bad);
+        if (bad && !firstBad) firstBad = f.el;
+      });
+      if (firstBad) { say("Revisá los campos marcados antes de enviar.", "err"); firstBad.focus(); return; }
+      /* Campo trampa: si un bot lo completó, simulamos éxito y no enviamos nada. */
+      if (form.elements.sitio_web && form.elements.sitio_web.value) { form.reset(); say("Gracias, recibimos tu consulta.", "ok"); return; }
+      /* Demo: el formulario todavía no está conectado a ningún servicio. */
+      if (form.action.indexOf("TU_ID") !== -1) {
+        say("Demo: el formulario valida todo, pero no envía mensajes porque no está conectado a un servicio. En una web real se conecta a Formspree o Netlify Forms.", "ok");
+        return;
+      }
+      var btn = $("button[type=submit]", form);
+      btn.disabled = true;
+      say("Enviando…");
+      fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+        .then(function (r) {
+          if (!r.ok) throw new Error("http " + r.status);
+          var nombre = form.elements.nombre.value.trim().split(" ")[0];
+          form.reset();
+          say("Gracias, " + nombre + ". Recibimos tu consulta y te respondemos en dos días hábiles.", "ok");
+        })
+        .catch(function () { say("No pudimos enviar la consulta. Probá de nuevo en unos minutos o escribinos por correo.", "err"); })
+        .then(function () { btn.disabled = false; });
+    });
+  }
+})();

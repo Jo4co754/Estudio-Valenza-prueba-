@@ -1,6 +1,0 @@
-{
-  "name": "Estudio Valenza — Arquitectura y Diseño Editorial",
-  "description": "Página web estática de Estudio Valenza: arquitectura contemporánea, identidad visual y publicaciones editoriales.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

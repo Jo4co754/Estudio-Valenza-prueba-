@@ -1,0 +1,14 @@
+# Demo con datos ficticios: las páginas llevan noindex.
+# En una web real, quitar el noindex y dejar este archivo así.
+User-agent: *
+Allow: /
+
+# Asistentes de IA: permitidos para que puedan citar la información del estudio
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://estudio-valenza-demo.pages.dev/sitemap.xml
