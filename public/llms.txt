@@ -1,0 +1,18 @@
+# Estudio Valenza
+
+> Estudio de arquitectura cultural, identidad institucional, publicaciones impresas y páginas web estáticas de autor con sede en Montevideo, Uruguay.
+
+## Datos clave
+- **Ubicación**: Peatonal Sarandí 456, 11000 Montevideo, Uruguay (-34.9065, -56.2036)
+- **Ámbito geográfico**: Uruguay y Latinoamérica
+- **Horario**: Lunes a viernes, 09:30 – 18:30 UYT
+- **Contacto**: hola@estudiovalenza.uy · +598 2915 4820
+
+## Disciplinas y precios orientativos
+- **Arquitectura y espacios culturales** (ej. Pabellón Rambla Sur): desde USD 18.500 · Plazo estimado 12–16 semanas.
+- **Identidad institucional y señalética** (ej. Fundación Piedra Mora): desde USD 11.400 · Plazo estimado 8–10 semanas.
+- **Publicaciones editoriales y web estática** (ej. Formas Estructurales): desde USD 5.900 · Plazo estimado 4–6 semanas.
+
+## Enfoque técnico
+- Sitios web estáticos en HTML semántico, sin rastreadores de terceros y carga diferida de visores 3D bajo demanda.
+- Datos estructurados Schema.org, metadatos geográficos (UY-MO) y cabeceras de seguridad por capas.
