@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://estudio-valenza-demo.pages.dev/img/og.jpg">
 
 <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" media="(min-width: 900px)" href="img/hero-1376.webp" imagesrcset="img/hero-640.webp 640w, img/hero-1024.webp 1024w, img/hero-1376.webp 1376w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="css/styles.css">
 <script>document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
@@ -188,7 +188,10 @@
       <div class="obra__txt">
         <h3>Pabellón del Estero</h3>
         <dl class="meta"><div><dt>Tipo</dt><dd>Arquitectura</dd></div><div><dt>Año</dt><dd>2026</dd></div><div><dt>Lugar</dt><dd>Punta Ágata</dd></div><div><dt>Superficie</dt><dd>1.420 m²</dd></div></dl>
-        <p>Un volumen de hormigón visto y vidrio estructural apoyado sobre una lámina de agua. Alberga exposiciones temporales y un archivo costero con ventilación e iluminación natural.</p>
+        <div class="obra__cell">
+          <p>Un volumen de hormigón visto y vidrio estructural apoyado sobre una lámina de agua. Alberga exposiciones temporales y un archivo costero con ventilación e iluminación natural.</p>
+          <button class="link-btn" type="button" data-3d-open hidden>Ver el pabellón en 3D</button>
+        </div>
       </div>
     </article>
 
@@ -252,7 +255,7 @@
         <li><figure class="rev"><blockquote><p>Entregaron en fecha y el costo final quedó casi igual al presupuesto inicial. En obra eso es una rareza.</p></blockquote><figcaption><strong>Andrés T.</strong> Dueño de un pabellón de huéspedes</figcaption></figure></li>
         <li><figure class="rev"><blockquote><p>La señalética en piedra se volvió parte de la sala. Los visitantes dejaron de preguntar hacia dónde ir.</p></blockquote><figcaption><strong>Julián P.</strong> Director de una fundación cultural</figcaption></figure></li>
         <li><figure class="rev"><blockquote><p>El libro llegó impecable y la versión web se abre al instante hasta en un celular viejo.</p></blockquote><figcaption><strong>Marta S.</strong> Editora de arquitectura</figcaption></figure></li>
-        <li><figure class="rev"><blockquote><p>Respondieron cada mensaje en el día y las reuniones fueron cortas y útiles. Se nota que son pocos y que se ocupan de todo.</p></blockquote><figcaption><strong>Tomás B.</strong> Cliente de una reforma</figcaption></figure></li>
+        <li><figure class="rev"><blockquote><p>Respondieron cada mensaje en el día y las reuniones fueron cortas y útiles.</p></blockquote><figcaption><strong>Tomás B.</strong> Cliente de una reforma</figcaption></figure></li>
         <li><figure class="rev"><blockquote><p>Era mi primera obra y estuve tranquila de principio a fin. Cada visita terminaba con un informe claro.</p></blockquote><figcaption><strong>Lucía M.</strong> Propietaria de una casa de fin de semana</figcaption></figure></li>
       </ul>
     </div>
@@ -319,6 +322,7 @@
 
       <form class="form" action="https://formspree.io/f/TU_ID_DE_FORMSPREE" method="post" novalidate data-form data-reveal data-delay="100">
         <p class="form__hint" id="form-hint">Los campos con * son obligatorios.</p>
+        <noscript><p class="err">Sin JavaScript el formulario no está conectado en esta demo. Escribinos a contacto@valenza.example.</p></noscript>
         <div class="field">
           <label for="f-nombre">Nombre *</label>
           <input id="f-nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="80">
@@ -376,6 +380,23 @@
     <p class="site-footer__note">Demo creada para un portfolio. Las imágenes fueron generadas con inteligencia artificial y no corresponden a obras reales.</p>
   </div>
 </footer>
+
+<dialog class="viewer" data-3d-dialog aria-labelledby="v3d-t">
+  <div class="viewer__bar">
+    <h2 id="v3d-t" class="viewer__title">Pabellón del Estero en 3D</h2>
+    <form method="dialog"><button class="viewer__close">Cerrar</button></form>
+  </div>
+  <div class="viewer__stage" data-3d-stage tabindex="0" role="group" aria-label="Escena 3D del pabellón. Arrastrá para girar. Con teclado, las flechas giran y más o menos acercan.">
+    <img class="viewer__fallback" src="img/pabellon-800.webp" width="800" height="447" alt="Pabellón de hormigón visto y vidrio estructural sobre una lámina de agua">
+  </div>
+  <p class="viewer__status" role="status" data-3d-status></p>
+  <div class="viewer__views" role="group" aria-label="Vistas de la escena">
+    <button type="button" data-3d-view="general" aria-pressed="true">Vista general</button>
+    <button type="button" data-3d-view="interior" aria-pressed="false">Detalle interior</button>
+    <button type="button" data-3d-view="alta" aria-pressed="false">Perspectiva alta</button>
+  </div>
+  <p class="viewer__note">Arrastrá para girar y usá la rueda o dos dedos para acercar. Escena ilustrativa hecha con volúmenes simples: no es la obra real.</p>
+</dialog>
 
 <script src="js/main.js" defer></script>
 </body>

@@ -138,6 +138,50 @@
   }
   $$("[data-loop]").forEach(initLoop);
 
+
+  /* ---------- Visor 3D: el módulo pesado se pide recién al tocar el botón ---------- */
+  var openBtn = $("[data-3d-open]"), dlg = $("[data-3d-dialog]");
+  var hasGL = (function () {
+    try { var c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; }
+  })();
+  if (openBtn && dlg && typeof dlg.showModal === "function" && hasGL) {
+    openBtn.hidden = false;
+    var stage = $("[data-3d-stage]", dlg), vstatus = $("[data-3d-status]", dlg), viewBtns = $$("[data-3d-view]", dlg);
+    var viewer = null, mod = null, token = 0;
+    var load = function () { if (!mod) mod = import("./escena3d.js"); return mod; };
+    ["pointerenter", "focus", "touchstart"].forEach(function (ev) {
+      openBtn.addEventListener(ev, load, { once: true, passive: true });
+    });
+    var mark = function (name) {
+      viewBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-3d-view") === name)); });
+    };
+    var fallback = function (msg) { stage.classList.remove("is-ready"); vstatus.textContent = msg; };
+    openBtn.addEventListener("click", function () {
+      var my = ++token;
+      stage.classList.remove("is-ready"); mark("general");
+      vstatus.textContent = "Cargando la escena…";
+      dlg.showModal();
+      load().then(function (m) {
+        if (my !== token || !dlg.open) return;
+        viewer = m.createViewer(stage, { reduced: reduce.matches, onLost: function () { fallback("Se perdió el contexto 3D. Te dejamos la foto."); } });
+        viewer.setView("general", false);
+        viewer.onFirstFrame(function () { stage.classList.add("is-ready"); vstatus.textContent = ""; });
+      }).catch(function () {
+        mod = null; fallback("No se pudo cargar el visor 3D. Te dejamos la foto.");
+      });
+    });
+    viewBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var n = b.getAttribute("data-3d-view"); mark(n); if (viewer) viewer.setView(n, true);
+      });
+    });
+    dlg.addEventListener("close", function () {
+      token++; if (viewer) { viewer.dispose(); viewer = null; }
+      stage.classList.remove("is-ready");
+    });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  }
+
   /* ---------- Formulario ---------- */
   var form = $("[data-form]");
   if (form) {
