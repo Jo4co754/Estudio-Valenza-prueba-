@@ -1,5 +1,5 @@
-# Sitio estático: no hay nada que compilar.
-# Este archivo tiene prioridad sobre lo que figure en el panel de Netlify.
+# Static site: there is nothing to build.
+# This file takes precedence over whatever is set in the Netlify dashboard.
 [build]
   publish = "."
   command = "echo 'Sitio estatico: no hace falta compilar'"

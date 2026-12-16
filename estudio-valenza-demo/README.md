@@ -1,44 +1,44 @@
-# Estudio Valenza (demo de portfolio)
+# Estudio Valenza (portfolio demo)
 
-Web estática en HTML, CSS y JavaScript, sin frameworks ni librerías. Todos los datos son ficticios.
+Static website in HTML, CSS and JavaScript, with no frameworks or libraries. All data is fictitious. The site copy is in Spanish on purpose, since the intended audience is in Uruguay.
 
-## Qué hay adentro
-- `index.html`, `css/styles.css`, `js/main.js`, `js/escena3d.js` (visor 3D, se descarga solo al tocar el botón)
-- `netlify.toml` (configuración de Netlify)
-- `DESIGN.md` (dirección de diseño y razón de cada decisión) y `docs/` (informe de la auditoría). Se publican con el sitio; son inofensivos, pero podés dejarlos fuera del repositorio público.
-- `privacidad.html`, `terminos.html`, `cookies.html`, `404.html`
-- `img/` (WebP responsive, favicon, imagen para compartir), `fonts/` (tipografías alojadas en el propio sitio)
-- `_headers` (seguridad y caché), `robots.txt`, `sitemap.xml`, `llms.txt`
+## What's inside
+- `index.html`, `css/styles.css`, `js/main.js`, `js/escena3d.js` (3D viewer, downloaded only when the button is tapped)
+- `netlify.toml` (Netlify configuration)
+- `DESIGN.md` (design direction and the rationale for each decision) and `docs/` (audit report). They are published with the site; they are harmless, but you can leave them out of the public repository.
+- `privacidad.html`, `terminos.html`, `cookies.html`, `404.html` (privacy, terms, cookies and 404 pages)
+- `img/` (responsive WebP, favicon, social sharing image), `fonts/` (fonts hosted on the site itself)
+- `_headers` (security and caching), `robots.txt`, `sitemap.xml`, `llms.txt`
 
-## Probar en tu compu
-Abrí la carpeta en VS Code y usá Live Server (Go Live). Para ver el scroll del hero, usá una ventana de más de 900 px de ancho.
+## Try it on your computer
+Open the folder in VS Code and use Live Server (Go Live). To see the hero scroll effect, use a window wider than 900 px.
 
-## Publicar (Cloudflare Pages o Netlify)
-1. Subí los archivos a un repositorio privado de GitHub. `index.html` tiene que quedar en la **raíz** del repositorio.
-2. Cloudflare Pages: Create > Pages > Connect to Git. Build command vacío y directorio de salida vacío.
-   Netlify: Add new site > Import an existing project. El archivo `netlify.toml` ya trae la configuración (sin build, publicar la raíz).
-3. Los dos leen `_headers` y `404.html` solos.
+## Deploy (Cloudflare Pages or Netlify)
+1. Upload the files to a private GitHub repository. `index.html` must sit at the **root** of the repository.
+2. Cloudflare Pages: Create > Pages > Connect to Git. Leave the build command and the output directory empty.
+   Netlify: Add new site > Import an existing project. The `netlify.toml` file already contains the configuration (no build, publish the root).
+3. Both pick up `_headers` and `404.html` automatically.
 
-### Si Netlify falla con `Script not found "build"`
-Netlify conserva el "Build command" y el "Publish directory" de un deploy anterior (por ejemplo `bun run build` y `dist` de un proyecto con React).
-Esta web no se compila. En Netlify: Site configuration > Build & deploy > Build settings > Edit settings: Build command vacío, Publish directory `.`, guardar, y en Deploys usar "Clear cache and deploy site".
-Además borrá del repositorio los restos del proyecto anterior (`package.json`, `bun.lock`, `src/`, `server.ts`, `vite.config.ts`).
+### If Netlify fails with `Script not found "build"`
+Netlify keeps the "Build command" and the "Publish directory" from a previous deploy (for example `bun run build` and `dist` from a React project).
+This site is not compiled. In Netlify: Site configuration > Build & deploy > Build settings > Edit settings: empty Build command, Publish directory `.`, save, and under Deploys use "Clear cache and deploy site".
+Also delete the leftovers of the previous project from the repository (`package.json`, `bun.lock`, `src/`, `server.ts`, `vite.config.ts`).
 
-## Reemplazar antes de usarla con un cliente real
-- `estudio-valenza-demo.pages.dev` por el dominio real: en `index.html` (canonical, og:url, og:image, JSON-LD), `sitemap.xml`, `robots.txt` y `llms.txt`.
-- `TU_ID_DE_FORMSPREE` en el `action` del formulario (`index.html`). Mientras tenga ese texto, el formulario valida pero NO envía, y lo dice.
-- `noindex, nofollow` por `index, follow, max-image-preview:large` (el `<meta name="robots">` de `index.html`). Solo cuando los datos sean reales.
-- Datos ficticios (nombre, dirección, teléfono, correo, horario, reseñas, precios, cifras) y las imágenes generadas con IA.
-- Textos legales: revisarlos con un abogado ([REVISAR]).
-- Si cambiás el script inline del `<head>` de `index.html`, recalculá el hash `sha256` de la Content-Security-Policy en `_headers`.
+## Replace before using it with a real client
+- `estudio-valenza-demo.pages.dev` with the real domain: in `index.html` (canonical, og:url, og:image, JSON-LD), `sitemap.xml`, `robots.txt` and `llms.txt`.
+- `TU_ID_DE_FORMSPREE` in the form's `action` (`index.html`). As long as it contains that text, the form validates but does NOT send, and it says so.
+- `noindex, nofollow` with `index, follow, max-image-preview:large` (the `<meta name="robots">` in `index.html`). Only once the data is real.
+- Fictitious data (name, address, phone, email, opening hours, reviews, prices, figures) and the AI-generated images.
+- Legal texts: have them reviewed by a lawyer ([REVISAR], i.e. "to be reviewed").
+- If you change the inline script in the `<head>` of `index.html`, recompute the `sha256` hash of the Content-Security-Policy in `_headers`.
 
-## Cómo está pensado el movimiento
-- Aparición suave de secciones: IntersectionObserver, solo opacidad y transformación.
-- Hero con scroll: solo en pantallas de 900 px o más y sin `prefers-reduced-motion`. En celular queda estático.
-- Loops de fotos y reseñas: CSS puro con botón de pausa. Con movimiento reducido o sin JavaScript se convierten en una tira que se desplaza con el dedo o el mouse.
+## How the motion is designed
+- Soft reveal of sections: IntersectionObserver, opacity and transform only.
+- Scroll-driven hero: only on screens of 900 px or wider and without `prefers-reduced-motion`. On mobile it stays static.
+- Photo and review loops: pure CSS with a pause button. With reduced motion or without JavaScript they become a strip that scrolls with a finger or the mouse.
 
-## Visor 3D
-- `js/escena3d.js` es Three.js 0.187.0 empaquetado con esbuild (solo lo que usa la escena). Pesa unos 136 KB comprimidos y se pide recién al tocar "Ver el pabellón en 3D".
-- Sin WebGL el botón no aparece. Con movimiento reducido el visor funciona, pero no hay animaciones propias: solo se mueve lo que mueva la persona.
-- Para regenerarlo: `npm i three@0.187.0 esbuild` y `npx esbuild escena3d.js --bundle --minify --format=esm --target=es2020 --outfile=js/escena3d.js`.
-- Three.js pasó la revisión de AgentAvow (Safe to connect, 88/100, 14/12/2026).
+## 3D viewer
+- `js/escena3d.js` is Three.js 0.187.0 bundled with esbuild (only what the scene uses). It weighs about 136 KB compressed and is requested only when "Ver el pabellón en 3D" ("View the pavilion in 3D") is tapped.
+- Without WebGL the button does not appear. With reduced motion the viewer works, but it has no animations of its own: only what the person moves, moves.
+- To regenerate it: `npm i three@0.187.0 esbuild` and `npx esbuild escena3d.js --bundle --minify --format=esm --target=es2020 --outfile=js/escena3d.js`.
+- Three.js passed the AgentAvow review (Safe to connect, 88/100, 14/12/2026).

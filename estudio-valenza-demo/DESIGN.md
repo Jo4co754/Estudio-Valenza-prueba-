@@ -1,40 +1,40 @@
-# DESIGN.md: Estudio Valenza (demo de portfolio)
+# DESIGN.md: Estudio Valenza (portfolio demo)
 
-## Lectura del encargo (Design Read)
-Sitio de demostración para el portfolio de un desarrollador web, que simula la web de un estudio de arquitectura de la costa uruguaya. Público simulado: propietarios que quieren construir y fundaciones culturales. Lenguaje visual: mineral y editorial (hormigón, agua, piedra), con una pieza de movimiento por scroll.
+## Design Read
+Demo site for a web developer's portfolio, simulating the website of an architecture studio on the Uruguayan coast. Simulated audience: property owners who want to build, and cultural foundations. Visual language: mineral and editorial (concrete, water, stone), with a single scroll-driven motion piece.
 Dials: **ENERGY 2 / RHYTHM 3 / MOTION 2**.
-- ENERGY 2: tipografía grande y mucho aire, pero sin efectos ruidosos.
-- RHYTHM 3: cada sección tiene una composición distinta (lista de datos, obras con tres encuadres, acordeones, bloque oscuro de reseñas).
-- MOTION 2: el movimiento acompaña la lectura (hero con scroll, aparición suave, dos loops con pausa) y todo se apaga con `prefers-reduced-motion`.
+- ENERGY 2: large typography and plenty of air, but no noisy effects.
+- RHYTHM 3: every section has a different composition (data list, projects with three framings, accordions, dark block of reviews).
+- MOTION 2: motion supports reading (scroll-driven hero, soft reveal, two loops with a pause button) and everything is switched off under `prefers-reduced-motion`.
 
-## Decisiones y su razón (una línea cada una)
-| Decisión | Razón |
+## Decisions and Their Rationale (one line each)
+| Decision | Rationale |
 |---|---|
-| Fondo hormigón claro `#E7E9E5` y superficie `#F2F3F0` | Es el color de la materia que vende el estudio, y deja que las fotos oscuras resalten. |
-| Tinta basalto `#16242A` | Un negro con tinte de la piedra de las fotos; contraste 13,0:1 sobre el fondo. |
-| Acento ámbar `#E3A64B`, solo en botones y barra de progreso | Es la luz cálida de las ventanas en las fotos nocturnas; un único acento marca la acción principal. |
-| Azul agua `#1F5F68` para enlaces y números | Viene del estanque de las fotos; distingue enlaces del texto, contraste 5,9:1 sobre el fondo. |
-| Marcellus para titulares | Está inspirada en inscripciones romanas en piedra, y el estudio graba señalética en piedra. Reemplazó a Instrument Serif, que Impeccable marcó como sobreusada. |
-| Hanken Grotesk para texto | Grotesca neutra y legible en pantallas chicas; deja el protagonismo a los titulares. |
-| Tipografías alojadas en el sitio | Evita pedir recursos a Google, mejora la carga y simplifica la privacidad. |
-| Esquinas de 2 px | Coincide con los cantos rectos del hormigón; sin cápsulas ni botones redondos. |
-| Sin sombras, brillos ni degradés | La jerarquía se resuelve con filetes finos y espacio; así nada compite con las fotos. |
-| Obras en tres composiciones distintas | Cada obra tiene un encuadre y un peso diferente, porque no valen lo mismo; evita tres tarjetas iguales. |
-| Hero con panel que se desliza | Muestra la foto grande sin quitar el texto del primer plano; solo transform, por rendimiento. |
-| Hero estático en celular | Cuida batería y fluidez en dispositivos modestos. |
-| Servicios y preguntas en desplegables | El contenido es largo y se consulta por partes. |
-| Bloque oscuro solo para reseñas | Rompe el ritmo una vez y da énfasis a la prueba social. |
-| Tema claro fijo, sin modo oscuro | La marca es papel y piedra; el modo oscuro duplicaría el trabajo de fotos y contraste sin una razón del negocio. |
-| Loops con botón de pausa | El movimiento automático dura más de 5 segundos y debe poder detenerse. |
-| 3D en un diálogo, cargado al tocar un botón | Es una pieza opcional de 136 KB; no debe pesar en la carga inicial. |
-| Sin íconos ni ilustraciones decorativas | No hay ícono que explique mejor que el texto; las fotos hacen el trabajo visual. |
+| Light concrete background `#E7E9E5` and surface `#F2F3F0` | It is the color of the material the studio sells, and it lets the dark photos stand out. |
+| Basalt ink `#16242A` | A black tinted like the stone in the photos; 13.0:1 contrast on the background. |
+| Amber accent `#E3A64B`, only on buttons and the progress bar | It is the warm light of the windows in the night photos; a single accent marks the primary action. |
+| Water blue `#1F5F68` for links and numbers | It comes from the pond in the photos; it tells links apart from body text, 5.9:1 contrast on the background. |
+| Marcellus for headlines | It is inspired by Roman inscriptions in stone, and the studio engraves signage in stone. It replaced Instrument Serif, which Impeccable flagged as overused. |
+| Hanken Grotesk for body text | A neutral grotesque that stays legible on small screens; it leaves the spotlight to the headlines. |
+| Fonts self-hosted on the site | Avoids requesting resources from Google, improves loading and simplifies privacy. |
+| 2 px corners | Matches the straight edges of concrete; no pills or round buttons. |
+| No shadows, glows or gradients | Hierarchy is solved with fine rules and space, so nothing competes with the photos. |
+| Projects in three different compositions | Each project has a different framing and weight, because they are not worth the same; avoids three identical cards. |
+| Hero with a sliding panel | Shows the large photo without pushing the text to the background; transform only, for performance. |
+| Static hero on mobile | Protects battery and smoothness on modest devices. |
+| Services and questions in accordions | The content is long and is read in parts. |
+| Dark block only for reviews | Breaks the rhythm once and gives emphasis to social proof. |
+| Fixed light theme, no dark mode | The brand is paper and stone; dark mode would double the photo and contrast work with no business reason. |
+| Loops with a pause button | The automatic motion lasts more than 5 seconds and must be stoppable. |
+| 3D in a dialog, loaded when a button is tapped | It is an optional 136 KB piece; it must not weigh on the initial load. |
+| No decorative icons or illustrations | No icon explains better than text; the photos do the visual work. |
 
 ## Tokens
 Color: `--paper #E7E9E5`, `--hueso #F2F3F0`, `--ink #16242A`, `--ink-2 #1E3138`, `--muted #455559`, `--agua #1F5F68`, `--amber #E3A64B`, `--line #C5CCC8`, `--line-strong #6A7A7E`.
-Tipografía: Marcellus 400 (titulares), Hanken Grotesk variable (texto, 17 px / 1.6).
-Espaciado: márgenes laterales `clamp(20px, 5vw, 56px)`, secciones de 4 a 8 rem.
-Radio: 2 px. Foco: contorno de 3 px en azul agua (ámbar sobre fondo oscuro).
-Movimiento: curva `cubic-bezier(.23,1,.32,1)`, 150 ms en controles, 700 ms en la aparición de secciones, 650 ms en el cambio de vista 3D.
+Typography: Marcellus 400 (headlines), Hanken Grotesk variable (body, 17 px / 1.6).
+Spacing: side margins `clamp(20px, 5vw, 56px)`, sections of 4 to 8 rem.
+Radius: 2 px. Focus: 3 px outline in water blue (amber on dark backgrounds).
+Motion: curve `cubic-bezier(.23,1,.32,1)`, 150 ms on controls, 700 ms on section reveal, 650 ms on the 3D view change.
 
-## Marcado como provisorio (R-23)
-El nombre "Estudio Valenza", el monograma V del favicon y la imagen para compartir son inventados para la demo. Hay que reemplazarlos por la identidad real del cliente.
+## Marked as Provisional (R-23)
+The name "Estudio Valenza", the V monogram of the favicon and the social sharing image are invented for the demo. They must be replaced with the real client's identity.

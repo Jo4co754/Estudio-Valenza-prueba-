@@ -1,5 +1,5 @@
-/* Estudio Valenza (demo). JavaScript sin librerías.
-   Todo es una mejora progresiva: sin JS la web se lee completa y el formulario se puede enviar. */
+/* Estudio Valenza (demo). JavaScript with no libraries.
+   Everything is progressive enhancement: without JS the site reads in full and the form can be submitted. */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -7,7 +7,7 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  /* ---------- Menú en celular ---------- */
+  /* ---------- Mobile menu ---------- */
   var menuBtn = $("[data-menu-btn]"), menu = $("[data-menu]");
   if (menuBtn && menu) {
     menuBtn.addEventListener("click", function () {
@@ -29,7 +29,7 @@
     });
   }
 
-  /* ---------- Aparición suave de cada sección ---------- */
+  /* ---------- Soft reveal of each section ---------- */
   var reveals = $$("[data-reveal]");
   if (root.classList.contains("motion") && "IntersectionObserver" in window) {
     reveals.forEach(function (el) {
@@ -45,7 +45,7 @@
     reveals.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- Portada con scroll (solo escritorio y con movimiento permitido) ---------- */
+  /* ---------- Hero with scroll (desktop only, and only when motion is allowed) ---------- */
   var hero = $("[data-hero]");
   if (hero) {
     var big = window.matchMedia("(min-width: 900px)");
@@ -78,13 +78,13 @@
     });
   }
 
-  /* ---------- Loops horizontales (fotos y reseñas) ---------- */
+  /* ---------- Horizontal loops (photos and reviews) ---------- */
   function initLoop(el) {
     var view = $(".loop__view", el), track = $(".loop__track", el), btn = $("[data-loop-btn]", el);
     if (!view || !track) return;
     var originals = $$(":scope > li", track);
     if (!originals.length) return;
-    var speed = el.classList.contains("loop--reviews") ? 38 : 48; /* px por segundo */
+    var speed = el.classList.contains("loop--reviews") ? 38 : 48; /* px per second */
     var clones = [];
 
     var build = function () {
@@ -139,7 +139,7 @@
   $$("[data-loop]").forEach(initLoop);
 
 
-  /* ---------- Visor 3D: el módulo pesado se pide recién al tocar el botón ---------- */
+  /* ---------- 3D viewer: the heavy module is only requested when the button is tapped ---------- */
   var openBtn = $("[data-3d-open]"), dlg = $("[data-3d-dialog]");
   var hasGL = (function () {
     try { var c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; }
@@ -182,7 +182,7 @@
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
   }
 
-  /* ---------- Formulario ---------- */
+  /* ---------- Form ---------- */
   var form = $("[data-form]");
   if (form) {
     var status = $("[data-status]", form);
@@ -222,9 +222,9 @@
         if (bad && !firstBad) firstBad = f.el;
       });
       if (firstBad) { say("Revisá los campos marcados antes de enviar.", "err"); firstBad.focus(); return; }
-      /* Campo trampa: si un bot lo completó, simulamos éxito y no enviamos nada. */
+      /* Honeypot field: if a bot filled it in, we fake success and send nothing. */
       if (form.elements.sitio_web && form.elements.sitio_web.value) { form.reset(); say("Gracias, recibimos tu consulta.", "ok"); return; }
-      /* Demo: el formulario todavía no está conectado a ningún servicio. */
+      /* Demo: the form is not connected to any service yet. */
       if (form.action.indexOf("TU_ID") !== -1) {
         say("Demo: el formulario valida todo, pero no envía mensajes porque no está conectado a un servicio. En una web real se conecta a Formspree o Netlify Forms.", "ok");
         return;
